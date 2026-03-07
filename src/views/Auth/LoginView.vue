@@ -7,7 +7,7 @@
                         <v-toolbar-title>Login</v-toolbar-title>
                     </v-toolbar>
                     <v-card-text>
-                        <v-form ref="form" v-model="valid">
+                        <v-form v-model="valid" ref="form" validation>
                             <v-text-field
                                 prepend-icon="mdi-account"
                                 name="email"
@@ -28,7 +28,7 @@
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn color="primary" @click="onSubmit">Login</v-btn>
+                        <v-btn color="primary" @click="onSubmit":disabled="!valid">Login</v-btn>
                     </v-card-actions>
                 </v-card>
             </v-col>

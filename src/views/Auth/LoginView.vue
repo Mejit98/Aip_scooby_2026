@@ -7,7 +7,7 @@
                         <v-toolbar-title>Login</v-toolbar-title>
                     </v-toolbar>
                     <v-card-text>
-                        <v-form v-model="valid" ref="form" validation>
+                        <v-form ref="form" v-model="valid">
                             <v-text-field
                                 prepend-icon="mdi-account"
                                 name="email"
@@ -56,8 +56,11 @@ export default {
     methods: {
         onSubmit() {
             if (this.$refs.form.validate()) {
-                // Логика обработки успешного входа
-                alert("Success!");
+                const user = {
+                    email: this.email,
+                    password: this.password
+                };
+                console.log(user);
             }
         },
     },

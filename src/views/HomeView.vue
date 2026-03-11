@@ -1,53 +1,62 @@
-<template>
-  <v-container>
-    <v-row justify="center">
-      <v-col cols="12" xs="12">
-        <h1>Carousel</h1>
-      </v-col>
-    </v-row>
-    <v-row justify="center">
-      <v-col cols="12" xs="12">
-        <v-carousel>
-          <v-carousel-item
-            v-for="ad in ads"
-            :key="ad.id"
-            :src="ad.src"
-            cover>
-            <div class="ad-link">
-              <v-btn class="error" :to="'/ad/' + ad.id">
-                {{ ad.title }}
-              </v-btn>
-            </div>
-          </v-carousel-item>
-        </v-carousel>
-      </v-col>
-    </v-row>
+<template> 
+  <div>
+    <v-container fluid>
+      <v-layout row> 
+        <v-flex xs12>
+          <v-carousel>
+            <v-carousel-item
+              v-for="ad in ads"
+              :key="ad.id"
+              :src="ad.src"
+            >
+              <div class="ad-link">
+                <v-btn class="error" :to="'/ad/' + ad.id">
+                  {{ ad.title }}
+                </v-btn>
+              </div>
+            </v-carousel-item>
+          </v-carousel>
+        </v-flex>
+      </v-layout> 
+    </v-container>
 
-    <v-row justify="center">
-      <v-col cols="12" xs="12">
-        <h1>Grid</h1>
-      </v-col>
-    </v-row>
-    <v-row>
-      <v-col v-for="ad in ads" :key="ad.id" cols="12" sm="6" md="4">
-        <v-card>
-          <v-img :src="ad.src" height="200px"></v-img>
-          <v-card-title>{{ ad.title }}</v-card-title>
-          <v-card-text>{{ ad.desc }}</v-card-text>
-          <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn text>Open</v-btn>
-            <v-btn raised color="primary" :to="'/ad/' + ad.id">Buy</v-btn>
-          </v-card-actions>
-        </v-card>
-      </v-col>
-    </v-row>
-  </v-container>
+    <v-container grid-list-lg>
+      <v-layout row wrap> 
+        <v-flex
+          xs12 sm6 md4
+          v-for="ad in ads"
+          :key="ad.id"
+        >
+          <v-card>
+            <v-img
+              :src="ad.src"
+              height="200px"
+            ></v-img>
+            <v-card-title primary-title>
+              <div>
+                <h3 class="headline mb-0">{{ ad.title }}</h3>
+                <div>{{ ad.desc }}</div>
+              </div>
+            </v-card-title>
+            <v-card-actions>
+              <v-spacer></v-spacer>
+              <v-btn text :to="'/ad/' + ad.id">
+                Open
+              </v-btn>
+              <v-btn raised color="primary">
+                Buy
+              </v-btn>
+            </v-card-actions>	
+          </v-card>
+        </v-flex>
+      </v-layout> 
+    </v-container>
+  </div>
 </template>
 
 <script>
 export default {
-  data() {
+  data() { 
     return {
       ads: [
         {
@@ -79,20 +88,20 @@ export default {
           id: "4"
         }
       ]
-    }
+    } 	
   }
-}
+} 
 </script>
 
 <style scoped>
 .ad-link {
-    position: absolute;
-    bottom: 50px;
-    left: 50%;
-    background: rgba(0, 0, 0, 0.5);
-    transform: translate(-50%, 0);
-    padding: 5px 15px;
-    border-top-right-radius: 5px;
-    border-top-left-radius: 5px;
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  transform: translate(-50%, 0);
+  padding: 5px 15px;
+  border-top-right-radius: 5px;
+  border-top-left-radius: 5px;
 }
 </style>

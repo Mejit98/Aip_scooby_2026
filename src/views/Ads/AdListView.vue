@@ -29,18 +29,32 @@ export default {
     return {
       ads: [
         {
-          id: "1",
-          title: "Объявление 1",
-          desc: "Описание объявления 1",
+          title: "First",
+          desc: "First Desc with a longer description to check the layout and see how the text behaves within the card.",
           promo: true,
-          src: "https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg"
+          src: "https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg",
+          id: "1"
         },
         {
-          id: "2",
-          title: "Объявление 2",
-          desc: "Описание объявления 2",
-          promo: false,
-          src: "https://cdn.vuetifyjs.com/images/carousel/sky.jpg"
+          title: "Second",
+          desc: "Second Desc",
+          promo: true,
+          src: "https://cdn.vuetifyjs.com/images/carousel/sky.jpg",
+          id: "2"
+        },
+        {
+          title: "Third",
+          desc: "Third Desc",
+          promo: true,
+          src: "https://cdn.vuetifyjs.com/images/carousel/bird.jpg",
+          id: "3"
+        },
+        {
+          title: "Fourth",
+          desc: "Fourth Desc",
+          promo: true,
+          src: "https://cdn.vuetifyjs.com/images/carousel/planet.jpg",
+          id: "4"
         }
       ]
     };
@@ -50,3 +64,4 @@ export default {
 
 <style scoped>
 </style>
+

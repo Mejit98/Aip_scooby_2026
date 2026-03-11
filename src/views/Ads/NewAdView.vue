@@ -81,10 +81,17 @@ export default {
     };
   },
   methods: {
-    createAd() {
-      // Логика создания объявления
-      console.log('Creating ad with title:', this.title);
+	createAd() {
+      if (this.$refs.form.validate()) {
+        const ad = {
+          title: this.title,
+          desc: this.description,
+          promo: this.promo,
+        };
+        console.log(ad);
+      }
     }
+    
   }
 };
 </script>

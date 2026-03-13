@@ -6,5 +6,4 @@ modules:{
 ads
 }
 })
-
 export default store;

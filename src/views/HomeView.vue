@@ -1,38 +1,41 @@
-<template> 
+<template>
   <div>
     <v-container fluid>
-      <v-layout row> 
-        <v-flex xs12>
-          <v-carousel>
+      <v-row>
+        <v-col xs12>
+          <v-carousel hide-delimiters>
             <v-carousel-item
               v-for="ad in promoAds"
               :key="ad.id"
               :src="ad.src"
             >
-              <div class="ad-link">
-                <v-btn class="error" :to="'/ad/' + ad.id">
-                  {{ ad.title }}
-                </v-btn>
-              </div>
+              <v-container>
+                <v-row>
+                  <v-col class="d-flex align-center justify-center">
+                    <v-btn class="error" :to="'/ad/' + ad.id">
+                      {{ ad.title }}
+                    </v-btn>
+                  </v-col>
+                </v-row>
+              </v-container>
             </v-carousel-item>
           </v-carousel>
-        </v-flex>
-      </v-layout> 
+        </v-col>
+      </v-row>
     </v-container>
 
     <v-container grid-list-lg>
-      <v-layout row wrap> 
-        <v-flex
-          xs12 sm6 md4
+      <v-row wrap>
+        <v-col
+          xs12
+          sm6
+          md4
           v-for="ad in ads"
           :key="ad.id"
         >
           <v-card>
-            <v-img
-              :src="ad.src"
-              height="200px"
-            ></v-img>
-            <v-card-title primary-title>
+            <v-img :src="ad.src" height="200px"></v-img>
+            <v-card-title>
               <div>
                 <h3 class="headline mb-0">{{ ad.title }}</h3>
                 <div>{{ ad.desc }}</div>
@@ -46,10 +49,10 @@
               <v-btn raised color="primary">
                 Buy
               </v-btn>
-            </v-card-actions>	
+            </v-card-actions>
           </v-card>
-        </v-flex>
-      </v-layout> 
+        </v-col>
+      </v-row>
     </v-container>
   </div>
 </template>
@@ -63,9 +66,8 @@ export default {
     ads() {
       return this.$store.getters.ads;
     }
-} 
-  
-} 
+  }
+}
 </script>
 
 <style scoped>

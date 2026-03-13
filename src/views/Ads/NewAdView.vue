@@ -36,7 +36,7 @@
         <v-row>
           <v-col cols="8">
             <img
-              src="https://cdn.vuetifyjs.com/images/carousel/squirrel.jpg"
+              src="https://geekcity.ru/wp-content/uploads/2026/03/Scream7-Review.png"
               height="150"
               class="mt-3"
             />
@@ -87,6 +87,7 @@ export default {
           title: this.title,
           desc: this.description,
           promo: this.promo,
+          src: "https://cdn.vuetifyjs.com/images/cards/cooking.png"
         };
         console.log(ad);
       }

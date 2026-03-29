@@ -30,7 +30,7 @@
         </v-layout>
         <v-layout row>
           <v-flex xs12>
-            <img src="https://geekcity.ru/wp-content/uploads/2026/03/Scream7-Review.png" height="150" class="mt-3">
+            <img src="https://avatars.mds.yandex.net/i?id=e4efd9f597f706297684b673357660cf_l-3887886-images-thumbs&n=13">
           </v-flex>
         </v-layout>
         <v-layout row>

@@ -5,7 +5,7 @@ state: {
           title: "First",
           desc: "First Desc",
           promo: true,
-          src: "https://geekcity.ru/wp-content/uploads/2026/03/Scream7-Review.png",
+          src: "https://avatars.mds.yandex.net/i?id=e4efd9f597f706297684b673357660cf_l-3887886-images-thumbs&n=13",
           id: "1"
         },
         {

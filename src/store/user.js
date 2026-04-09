@@ -23,7 +23,7 @@ commit('setUser', new User(1, email, 	password))
 },
 	getters: {
      user(state) {
-            	return state.user
+        return state.user
 	}
 }
 }

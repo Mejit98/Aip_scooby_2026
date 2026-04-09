@@ -28,7 +28,15 @@
                     </v-card-text>
                     <v-card-actions>
                         <v-spacer></v-spacer>
-                        <v-btn color="primary" :disabled="!valid" @click="onSubmit">Login</v-btn>
+                        <v-btn
+                        color="primary"
+                        @click="onSubmit"
+                        :loading="loading"
+                        :disabled="!valid || loading">
+                            Login
+                        </v-btn>
+
+                
                     </v-card-actions>
                 </v-card>
             </v-col>
@@ -52,6 +60,11 @@ export default {
                 v => (v && v.length >= 6) || 'Password must be more or equal than 6 characters',
             ],
         };
+    },
+    computed: {
+        loading() {
+            return this.$store.getters.loading
+        }
     },
     methods: {
         onSubmit() {

@@ -10,13 +10,6 @@
             Учебный проект
           </v-list-item-subtitle>
         </v-list-item-content>
-        @click="onLogout"
-v-if="isUserLoggedIn"
->
-<template v-slot:prepend>
-<v-icon icon="mdi-exit-to-app"></v-icon>
-</template>
-<v-list-item-title>Logout</v-list-item-title>
       </v-list-item>
 
       <v-divider></v-divider>
@@ -55,10 +48,14 @@ v-if="isUserLoggedIn"
           ></v-icon>
           {{ link.title }}
         </v-btn>
-        <v-btn @click="onLogout" v-if="isUserLoggedIn">
-  <v-icon start icon="mdi-exit-to-app"></v-icon>
-  Logout
-</v-btn>
+        <v-btn @click="onLogout" 
+        v-if="isUserLoggedIn">
+        <v-icon 
+        start 
+        icon="mdi-exit-to-app"
+        ></v-icon>
+        Logout
+        </v-btn>
       </v-toolbar-items>
     </v-app-bar>
     

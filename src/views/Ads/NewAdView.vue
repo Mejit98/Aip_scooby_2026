@@ -81,8 +81,14 @@ export default {
           desc: this.description,
           promo: this.promo,
           src: "https://i.ytimg.com/vi/xK6Bhz16It0/maxresdefault.jpg"
-        }
+        };
         this.$store.dispatch("createAd", ad);
+        .then(() => {
+          this.$router.push("/list")
+        })
+        .catch((err) => {
+          console.log(err)
+        })
       }
     }
   }

@@ -58,6 +58,9 @@ state.user = payload
                                         throw 'Упс... Ошибка логина или пароля'
                                 })
                         }
+                },
+                logoutUser({ commit }) {
+                        commit('setUser', null)
                 }
 
 },

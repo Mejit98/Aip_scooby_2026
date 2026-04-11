@@ -82,7 +82,7 @@ export default {
           promo: this.promo,
           src: "https://i.ytimg.com/vi/xK6Bhz16It0/maxresdefault.jpg"
         };
-        this.$store.dispatch("createAd", ad);
+        this.$store.dispatch("createAd", ad)
         .then(() => {
           this.$router.push("/list")
         })

@@ -44,7 +44,13 @@
         <v-layout row>
           <v-flex xs12>
             <v-spacer></v-spacer>
-            <v-btn color="success" @click="createAd">Create Ad</v-btn>
+            <v-btn
+              color="success"
+              @click="createAd"
+              :loading="loading"
+              :disabled="!valid || loading"
+              >Create Ad
+            </v-btn>
           </v-flex>
         </v-layout>
       </v-col>
@@ -60,6 +66,11 @@ export default {
       title: "",
       description: "",
       promo: false
+    }
+  },
+  computed: {
+    loading() {
+      return this.$store.getters.loading
     }
   },
   methods: {

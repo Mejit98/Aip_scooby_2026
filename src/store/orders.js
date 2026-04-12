@@ -1,54 +1,48 @@
+class Order {
+  constructor(name, phone, adId, userId, done = false, id = null) {
+    this.name = name
+    this.phone = phone
+    this.adId = adId
+    this.userId = userId
+    this.done = done
+    this.id = id
+  }
+}
 export default {
   state: {
     orders: []
   },
 
   mutations: {
-    createOrder(state, order) {
-      state.orders.push(order)
+    createOrder(state, payload) {
+      state.orders.push(payload)
     }
   },
 
   actions: {
-    async createOrder({ commit }, { name, phone, adId, userId }) {
-      console.log(name)
-      console.log(phone)
-      console.log(adId)
-      console.log(userId)
+  async createOrder({ commit }, { name, phone, adId, userId }) {
+    let payload = new Order(name, phone, adId, userId, false, Math.random())
 
-      commit('clearError')
+    commit('clearError')
 
-      // Заглушка запроса
-      let isRequestOk = true
+    let isRequestOk = true
 
-      let promise = new Promise(function (resolve) {
-        setTimeout(() => resolve('Done'), 3000)
+    let promise = new Promise(function (resolve) {
+      setTimeout(() => resolve('Done'), 3000)
+    })
+
+    if (isRequestOk) {
+      await promise.then(() => {
+        commit('createOrder', payload)
       })
-
-      try {
-        if (isRequestOk) {
-          await promise.then(() => {
-            const order = {
-              name,
-              phone,
-              adId,
-              userId,
-              id: Date.now()
-            }
-            commit('createOrder', order)
-          })
-        } else {
-          await promise.then(() => {
-            commit('setError', 'Ошибка создания заказа')
-            throw 'Упс... Ошибка создания заказа'
-          })
-        }
-      } finally {
-        // важно: finally отработает в любом случае
-        console.log('finally отработал')
-      }
+    } else {
+      await promise.then(() => {
+        commit('setError', 'Ошибка создания заказа')
+        throw 'Упс... Ошибка создания заказа'
+      })
     }
-  },
+  }
+},
 
   getters: {
     orders(state) {

@@ -40,13 +40,15 @@ export default {
     createAd(state, payload) {
       state.ads.push(payload)
     },
-    loadAds (state, payload) {
+
+    loadAds(state, payload) {
       state.ads = payload
-	  },
-	  updateAd (state, {title, desc, id}) {
-      const ad = state.ads.find(a => {
-        return a.id === id
-      })
+    },
+
+    updateAd(state, { title, desc, id }) {
+      const ad = state.ads.find(a => a.id === id)
+      if (!ad) return
+
       ad.title = title
       ad.desc = desc
     }
@@ -55,64 +57,70 @@ export default {
   actions: {
     async createAd({ commit, getters }, payload) {
       payload.id = Math.random().toString()
-      payload.userId = getters.user != null ? getters.user.id : '1'
+      payload.userId = getters.user != null ? getters.user.id : "1"
 
-      commit('clearError')
-      commit('setLoading', true)
+      commit("clearError")
+      commit("setLoading", true)
 
       let isRequestOk = true
 
-      let promise = new Promise(function (resolve) {
-        setTimeout(() => resolve('Done'), 3000)
+      let promise = new Promise(resolve => {
+        setTimeout(() => resolve("Done"), 3000)
       })
 
       if (isRequestOk) {
         await promise.then(() => {
-          commit('createAd', payload)
-          commit('setLoading', false)
+          commit("createAd", payload)
+          commit("setLoading", false)
         })
       } else {
         await promise.then(() => {
-          commit('setLoading', false)
-          commit('setError', 'Ошибка создания объявления')
-          throw 'Упс... Ошибка создания объявления'
+          commit("setLoading", false)
+          commit("setError", "Ошибка создания объявления")
+          throw "Упс... Ошибка создания объявления"
         })
       }
     },
-    async updateAd ({commit},{title,desc,id}) {
-      commit('clearError')
-      commit('setLoading', true)
-      //Заглушка запроса
+
+    async updateAd({ commit }, { title, desc, id }) {
+      commit("clearError")
+      commit("setLoading", true)
+
       let isRequestOk = true
-      let promise = new Promise(function(resolve) {
-        resolve('Done')
-      });
+
+      let promise = new Promise(resolve => {
+        resolve("Done")
+      })
+
       if (isRequestOk) {
-        await promise.then(()=> {
-          commit('updateAd',{ title, desc, id})
-          commit('setLoading', false)
+        await promise.then(() => {
+          commit("updateAd", { title, desc, id })
+          commit("setLoading", false)
         })
       } else {
-        await promise.then(()=> {
-          commit('setLoading', false)
-          commit('setError', 'Ошибка редактирования объявления')
-          throw 'Упс... Ошибка редактирования объявления'
+        await promise.then(() => {
+          commit("setLoading", false)
+          commit("setError", "Ошибка редактирования объявления")
+          throw "Упс... Ошибка редактирования объявления"
         })
       }
     }
   },
+
   getters: {
     ads(state) {
       return state.ads
     },
+
     promoAds(state) {
       return state.ads.filter(ad => ad.promo)
     },
+
     myAds(state, getters) {
-      return state.ads.filter(ad => {
-        return ad.userId == getters.user.id
-      })
+      if (!getters.user) return []
+      return state.ads.filter(ad => ad.userId == getters.user.id)
     },
+
     adById(state) {
       return id => {
         return state.ads.find(ad => ad.id == id)

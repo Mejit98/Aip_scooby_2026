@@ -7,7 +7,7 @@ export default {
         promo: true,
         src: "https://avatars.mds.yandex.net/i?id=e4efd9f597f706297684b673357660cf_l-3887886-images-thumbs&n=13",
         id: "1",
-        userId: "1"
+        userId: "medzitsejthalilov@gmail.com"
       },
       {
         title: "Second",
@@ -116,10 +116,13 @@ export default {
       return state.ads.filter(ad => ad.promo)
     },
 
-    myAds(state, getters) {
-      if (!getters.user) return []
-      return state.ads.filter(ad => ad.userId == getters.user.id)
-    },
+    myAds(state, getters, rootState, rootGetters) {
+  const user = rootGetters['user/user']
+
+  if (!user) return []
+
+  return state.ads.filter(ad => ad.userId == user.id)
+},
 
     adById(state) {
       return id => {

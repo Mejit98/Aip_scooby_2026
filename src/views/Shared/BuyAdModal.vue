@@ -67,6 +67,7 @@ export default {
         this.modal = false
     },
     onSave (){
+      
         if (this.name !== '' && this.phone !== '') {
             this.localLoading = true
             this.$store.dispatch('createOrder', {
